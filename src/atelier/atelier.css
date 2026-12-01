@@ -1,0 +1,861 @@
+/* The Atelier: the home page's clothesline, with a sock taken down and pulled apart.
+   Fraunces appears only at money/labour moments: the price tag, receipt and certificate. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/Fraunces.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+.atl {
+  --lux: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --red: #c9302c;
+  --spring-soft: cubic-bezier(0.3, 1.35, 0.5, 1);
+  --edge: max(32px, 3.5vw);
+}
+
+/* ---------------------------------------------------------------- the room: one screen, no scroll */
+
+.atp {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sec-bg, var(--cream));
+  transition: background-color 0.6s var(--ease);
+}
+.atl__room {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.atp .atl__line {
+  margin-top: clamp(0px, 1.5vh, 18px);
+}
+.atl__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  touch-action: manipulation;
+}
+.atl.is-pulling .atl__stage {
+  pointer-events: auto;
+}
+.atl.is-active .atl__line {
+  pointer-events: none;
+}
+/* on phones the stage line has no room for name tags */
+.cl--stage.cl--mobile .cl__tag {
+  display: none;
+}
+
+/* the work floor fades in under the picked sock */
+.atl__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20%;
+  z-index: 0;
+  opacity: 0;
+  transform: translateY(24px) scaleY(0.6);
+  transform-origin: 50% 100%;
+  border-top: var(--line-thin) solid var(--ink);
+  background:
+    repeating-linear-gradient(180deg, rgba(26, 15, 31, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(#efdccb, #e5cfba);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--spring-soft);
+  pointer-events: none;
+}
+.atl.is-active .atl__floor {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- depth: one comes forward, the rest recede */
+
+.cl__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  transform-origin: 50% 0;
+  transition:
+    transform 0.62s var(--spring-soft),
+    filter 0.6s var(--ease),
+    opacity 0.6s var(--ease);
+}
+.cl.is-atelier .cl__sock:not(.is-picked) .cl__body {
+  transform: translate(calc(var(--par, 0) * -10px), -14px) scale(0.75);
+  filter: blur(3px) saturate(0.6);
+  opacity: 0.65;
+}
+.cl.is-atelier .cl__sock.is-picked {
+  z-index: 4;
+}
+.cl.is-atelier .cl__sock.is-picked .cl__img {
+  /* off the line and into the room: no sticker edge, a deep soft shadow instead */
+  filter: drop-shadow(10px 26px 18px rgba(26, 15, 31, 0.32));
+  transition: filter 0.6s var(--ease);
+}
+.cl.is-atelier .cl__sock.is-picked .cl__peg {
+  /* the canvas draws its own peg at a sensible size */
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cl.is-atelier .cl__sock.is-picked .cl__tag {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+/* once the canvas has the sock, the clothesline copy steps aside */
+.atl.is-pulling .cl__sock.is-picked .cl__body {
+  opacity: 0;
+  transition:
+    transform 0.62s var(--spring-soft),
+    opacity 0.18s linear 0.05s;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+.atl__back {
+  position: absolute;
+  left: var(--edge);
+  top: 10px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: var(--line-thin) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  animation: atl-pop 0.45s var(--spring) both;
+}
+.atl__back:hover {
+  transform: translateY(-1px) rotate(-1deg);
+}
+.atl__msg {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(16px, 3.4vh, 34px);
+  z-index: 4;
+  max-width: min(34vw, 460px);
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.02;
+  pointer-events: none;
+  animation: atl-pop 0.45s var(--spring) both;
+}
+@keyframes atl-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+/* added to the basket: a small toast with where to go next */
+.atl__added {
+  position: absolute;
+  right: var(--edge);
+  bottom: clamp(16px, 3.4vh, 34px);
+  z-index: 7;
+  display: grid;
+  gap: 10px;
+  max-width: 340px;
+  padding: 14px 16px;
+  border: var(--line-thin) solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  animation: atl-pop 0.45s var(--spring) both;
+}
+.atl__added p {
+  margin: 0;
+  font-weight: 700;
+}
+.atl__added .wage {
+  color: var(--red);
+  font-weight: 900;
+}
+.atl__added-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.atl__added-actions .abtn {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- price tag (HUD) */
+
+.atl__tag {
+  position: absolute;
+  right: var(--edge);
+  top: 70px;
+  width: clamp(180px, 15vw, 224px);
+  z-index: 5;
+  transform-origin: 50% 0;
+  opacity: 0;
+  translate: 0 -16px;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease), translate 0.5s var(--spring);
+}
+.atl.is-active .atl__tag {
+  opacity: 1;
+  translate: 0 0;
+}
+.atl.is-pulling .atl__tag .tag-card {
+  pointer-events: auto;
+}
+.atl__tag::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  width: 2px;
+  height: 30px;
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+.tag-card {
+  position: relative;
+  padding: clamp(18px, 2vw, 24px) clamp(12px, 1.4vw, 18px) clamp(12px, 1.3vw, 16px);
+  background: var(--paper);
+  border: var(--line-thin) solid var(--ink);
+  border-radius: 10px 10px 14px 14px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.tag-eyelet {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.tag-house {
+  font-family: var(--lux);
+  font-weight: 900;
+  font-size: clamp(10px, 0.9vw, 12.5px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.tag-name {
+  margin-top: 3px;
+  font-size: clamp(10.5px, 0.85vw, 12px);
+  font-weight: 800;
+  opacity: 0.7;
+}
+.tag-price {
+  margin: clamp(6px, 0.7vw, 10px) 0;
+  font-family: var(--lux);
+  font-weight: 900;
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tag-rows {
+  margin: 0;
+  border-top: 1.5px dashed rgba(26, 15, 31, 0.3);
+  padding-top: 6px;
+  font-size: clamp(11px, 0.9vw, 13px);
+}
+.tag-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+.tag-rows dt {
+  font-weight: 700;
+  opacity: 0.75;
+}
+.tag-rows dd {
+  margin: 0;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.tag-rows .wage {
+  color: var(--red);
+}
+.tag-basket {
+  margin-top: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: var(--line-thin) solid var(--ink);
+  border-radius: 999px;
+  background: var(--hi);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.2s var(--spring);
+}
+.tag-basket:hover:not(:disabled) {
+  transform: translateY(-1px) rotate(-1.5deg);
+}
+.tag-basket:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.tag-basket:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.tag-basket.is-ready {
+  background: var(--pink);
+  animation: tag-pulse 1.3s ease-in-out infinite;
+}
+@keyframes tag-pulse {
+  50% {
+    box-shadow: 2px 2px 0 var(--ink), 0 0 0 6px rgba(245, 245, 106, 0.9);
+  }
+}
+
+/* ---------------------------------------------------------------- buttons (sticker style, like the site) */
+
+.abtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: var(--line-thin) solid var(--ink);
+  font-family: var(--f-body);
+  font-weight: 900;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--spring);
+}
+.abtn:hover {
+  transform: translateY(-1px) rotate(-1deg);
+}
+.abtn:active {
+  transform: translateY(1px);
+}
+.abtn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+.abtn-primary {
+  background: var(--hi);
+}
+.abtn-ghost {
+  background: var(--paper);
+}
+.abtn-link {
+  border: 0;
+  box-shadow: none;
+  background: none;
+  padding: 8px 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.abtn:focus-visible,
+.tag-basket:focus-visible,
+.atl__back:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- phones */
+
+@media (max-width: 759px) {
+  .atl {
+    --edge: 10px;
+  }
+  /* docked: a compact tag top-right, under the nav */
+  .atl__tag {
+    width: 122px;
+    top: 8px !important;
+    rotate: 0deg !important;
+  }
+  .atl__tag::before {
+    display: none;
+  }
+  .tag-card {
+    padding: 14px 9px 9px;
+  }
+  .tag-eyelet {
+    top: 5px;
+    width: 7px;
+    height: 7px;
+  }
+  .tag-house {
+    font-size: 9px;
+  }
+  .tag-name {
+    font-size: 10px;
+  }
+  .tag-price {
+    margin: 4px 0 6px;
+    font-size: 26px;
+  }
+  .tag-rows {
+    font-size: 10.5px;
+  }
+  .tag-basket {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+  .atl__msg {
+    right: var(--edge);
+    max-width: none;
+    font-size: clamp(19px, 5.6vw, 26px);
+  }
+  .atl__back {
+    top: 8px;
+    font-size: 0.8rem;
+    padding: 6px 11px;
+  }
+  .atl__added {
+    left: var(--edge);
+    right: var(--edge);
+    max-width: none;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atp,
+  .cl__body,
+  .atl__floor,
+  .atl__tag {
+    transition-duration: 0.01s !important;
+  }
+  .atl__msg,
+  .atl__back,
+  .atl__added,
+  .tag-basket.is-ready {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- the real cursor in the Atelier */
+/* the hole cursor would sit right on the thread; here you get the system pointer, grab and all */
+html.hole-cursor [data-cursor='native'],
+html.hole-cursor [data-cursor='native'] * {
+  cursor: default !important;
+}
+html.hole-cursor [data-cursor='native'] button:not(:disabled),
+html.hole-cursor [data-cursor='native'] a,
+html.hole-cursor [data-cursor='native'] .cl__sock {
+  cursor: pointer !important;
+}
+html.hole-cursor .atl__stage[data-grab='1'],
+.atl__stage[data-grab='1'] {
+  cursor: grab !important;
+}
+html.hole-cursor .atl__stage[data-grab='2'],
+.atl__stage[data-grab='2'] {
+  cursor: grabbing !important;
+}
+
+/* the collective labor counter, top centre of the room */
+.atl__counter {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  translate: -50% 0;
+  z-index: 5;
+  font-size: 0.82rem;
+  padding: 5px 12px;
+}
+@media (max-width: 899px) {
+  .atl__counter {
+    display: none;
+  }
+}
+
+/* desktop: the line spans the one container (posts on its edges) */
+@media (min-width: 768px) {
+  .atp .atl__line {
+    width: min(var(--max), 100% - 2 * var(--pad));
+    margin-inline: auto;
+  }
+}
+
+/* default state (desktop): the line group is centred between the counter and the headline; picking a
+   sock glides it back to its resting spot, which is where the zoomed layout is measured from */
+@media (min-width: 768px) {
+  .atp:not(.is-active) .atl__line {
+    translate: 0 var(--line-shift, 0px);
+  }
+  .atp.is-gliding .atl__line {
+    transition: translate 0.62s var(--spring-soft);
+  }
+}
+
+/* picked (desktop): the stage message sits bottom-left, just above the floor line, on the container's
+   left edge — clear of the line, the sock, the thread, the heap, the tag and "Change sock" */
+@media (min-width: 768px) {
+  .atl.is-active .atl__msg {
+    top: auto;
+    bottom: calc(20% + 16px);
+    left: max(var(--pad), (100% - var(--max)) / 2);
+    max-width: min(30vw, 420px);
+    padding: 6px 14px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    font-size: clamp(22px, 2.2vw, 32px);
+  }
+}
+
+/* ---------------------------------------------------------------- the big hand (desktop, fine pointers) */
+/* follows the pointer over the thread, the heap and the sock: open when you can take hold, pinching while
+   you pull. The hotspot is at the fingertips (open) / the pinch (closed). Replaces the system cursor
+   there, so there is only ever one cursor. */
+.atl-hand {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.atl-hand.is-on {
+  opacity: 1;
+}
+.atl-hand svg {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  max-width: none; /* the global svg { max-width: 100% } would collapse it inside the 0×0 anchor */
+  fill: #fbf1e8;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(3px 4px 0 rgba(26, 15, 31, 0.25));
+}
+.atl-hand__open {
+  left: -24px; /* fingertips (24, 9) on the pointer */
+  top: -9px;
+}
+.atl-hand__closed {
+  left: -16px; /* the pinch (16, 21) on the pointer */
+  top: -21px;
+  display: none;
+}
+.atl-hand__closed path:nth-child(2) {
+  fill: none;
+}
+.atl-hand[data-state='closed'] .atl-hand__open {
+  display: none;
+}
+.atl-hand[data-state='closed'] .atl-hand__closed {
+  display: block;
+}
+html.hole-cursor .atl .has-hand,
+html.hole-cursor .atl .has-hand *,
+.atl__room.has-hand,
+.atl__room.has-hand .atl__stage,
+.atl__room.has-hand .atl__stage[data-grab] {
+  cursor: none !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .atl-hand {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- touch: the pull-down gesture */
+.atl-finger {
+  position: absolute;
+  z-index: 4;
+  width: 40px;
+  height: 64px;
+  margin: -6px 0 0 22px; /* beside the thread, just under where you take hold … */
+  pointer-events: none;
+}
+.atl-finger--left {
+  margin-left: -62px; /* … on the side the stage's "pull the loose thread" label isn't */
+}
+.atl-finger svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.atl-finger__trail {
+  stroke-dasharray: 3 5;
+  opacity: 0.5;
+}
+.atl-finger__hand {
+  fill: #fbf1e8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atl-finger__hand {
+    animation: finger-pull 1.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  }
+}
+@keyframes finger-pull {
+  0% {
+    translate: 0 -8px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    translate: 0 22px;
+    opacity: 1;
+  }
+  100% {
+    translate: 0 26px;
+    opacity: 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .atl-finger {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- the price tag, hung from the line */
+/* .atl__hang sits on the pin's grip point (set every frame from the live rope, 85% along the line) and
+   rotates there: the pin, the string and the tag swing together. 1.4× the old tag. */
+.atl__hang {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+  --tag-w: clamp(252px, 21vw, 314px);
+}
+.atl.is-active .atl__hang {
+  opacity: 1;
+}
+.atl__tagpin {
+  position: absolute;
+  left: -10px;
+  top: -15px; /* its grip (≈15px down) on the line */
+  width: 20px;
+  height: auto;
+  max-width: none; /* the global svg { max-width: 100% } would collapse it in the 0×0 hanger */
+  z-index: 2;
+}
+.atl__tagpin rect {
+  fill: var(--hi);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.atl__tagpin path {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.atl__tagpin circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.atl__tagstring {
+  position: absolute;
+  left: -1px;
+  top: 22px; /* from under the pin… */
+  width: 2px;
+  height: 43px; /* …to the tag's eyelet */
+  background: var(--ink);
+}
+@media (min-width: 768px) {
+  .atl__hang .atl__tag {
+    position: absolute;
+    left: calc(var(--tag-w) / -2);
+    right: auto;
+    top: 46px;
+    width: var(--tag-w);
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+  .atl__hang .atl__tag::before {
+    display: none; /* the string is .atl__tagstring now */
+  }
+  .atl__hang .tag-card {
+    padding: 34px 24px 20px;
+  }
+  .atl__hang .tag-eyelet {
+    top: 12px;
+    width: 14px;
+    height: 14px;
+  }
+  .atl__hang .tag-house {
+    font-size: clamp(14px, 1.26vw, 17.5px);
+  }
+  .atl__hang .tag-name {
+    font-size: clamp(14.5px, 1.2vw, 16.8px);
+  }
+  .atl__hang .tag-price {
+    margin: 10px 0 12px;
+    font-size: clamp(48px, 5vw, 72px);
+  }
+  .atl__hang .tag-rows {
+    font-size: clamp(15px, 1.26vw, 18px);
+    padding-top: 8px;
+  }
+  .atl__hang .tag-basket {
+    margin-top: 14px;
+    padding: 12px 14px;
+    font-size: clamp(16px, 1.33vw, 19.5px);
+  }
+}
+@media (max-width: 767px) {
+  .atl__hang {
+    display: none; /* phones keep the bottom bar */
+  }
+}
+
+/* the live price: counts up, warms in colour (set inline), stamps at the milestones */
+.tag-pricebox {
+  position: relative;
+}
+.tag-price {
+  transition: color 0.3s linear;
+}
+.tag-price.is-stamp {
+  animation: tag-stamp 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes tag-stamp {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: 1.22;
+    rotate: -3deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+.tag-delta {
+  position: absolute;
+  right: -4px;
+  top: 0;
+  font-family: var(--f-body);
+  font-weight: 900;
+  font-size: 16px;
+  pointer-events: none;
+  animation: tag-delta 0.95s ease-out forwards;
+}
+@keyframes tag-delta {
+  0% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 6px -30px;
+  }
+}
+.tag-card.is-bounce {
+  animation: tag-bounce 0.36s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes tag-bounce {
+  40% {
+    scale: 1.03 0.97;
+  }
+  100% {
+    scale: 1;
+  }
+}
+/* "Your wage $0.00": never moves, never changes colour — it only flinches when the price jumps */
+.tag-rows .wage {
+  display: inline-block;
+}
+.tag-rows .wage.is-flinch {
+  animation: wage-flinch 0.3s linear;
+}
+@keyframes wage-flinch {
+  25% {
+    translate: -2px 0;
+  }
+  50% {
+    translate: 2px 0;
+  }
+  75% {
+    translate: -1px 0;
+  }
+}
+.tag-sold {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  z-index: 3;
+  padding: 2px 10px;
+  border: 3px solid #b3122a;
+  border-radius: 6px;
+  color: #b3122a;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  font-family: var(--f-display);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  translate: -50% -50%;
+  rotate: -14deg;
+  opacity: 0;
+  pointer-events: none;
+}
+.tag-sold.is-on {
+  opacity: 0.92;
+  animation: tag-sold 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes tag-sold {
+  0% {
+    scale: 2.2;
+    opacity: 0;
+  }
+  100% {
+    scale: 1;
+    opacity: 0.92;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tag-delta {
+    display: none;
+  }
+  .tag-card.is-bounce,
+  .tag-price.is-stamp,
+  .tag-rows .wage.is-flinch,
+  .tag-sold.is-on {
+    animation: none;
+  }
+}

@@ -1,0 +1,262 @@
+.arc {
+  padding: calc(var(--nav-h) + var(--space-1)) 0 var(--space-3);
+  background: var(--cream);
+  min-height: 100svh;
+}
+.arc__head {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.arc__counter {
+  margin: 4px 0 0;
+}
+.arc__grid {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 48px 22px;
+  /* every row hangs on its own sagging rope (drawn by .arc__ropes); rows part a little wider for the dip */
+  row-gap: calc(48px + var(--sag, 0px));
+  position: relative;
+}
+.arc__item {
+  /* hang at the rope's height under this piece's x (set per piece from the rope's curve) */
+  translate: 0 var(--drop, 0px);
+}
+.arc__item {
+  display: grid;
+  justify-items: center;
+  height: 296px;
+}
+.arc__card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 30px 10px 12px;
+  text-decoration: none;
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 12px;
+  transition: transform 0.4s var(--spring);
+}
+.arc__card:hover,
+.arc__card:focus-visible {
+  transform: rotate(0) translateY(4px);
+}
+.arc__peg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 16px;
+  height: auto;
+  z-index: 2;
+}
+/* the Atelier's peg: alternating pink / yellow, ink outline and spring */
+.arc__peg rect {
+  fill: var(--peg, var(--pink));
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.arc__peg path {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.arc__peg circle {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.arc__item--skel {
+  --peg: var(--hi);
+}
+/* the ropes: same stroke, colour, shadow and posts as the Atelier clothesline */
+.arc__ropes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  list-style: none;
+}
+.arc__ropes svg {
+  display: block;
+  overflow: visible;
+}
+.arc__rope-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.arc__rope-shadow {
+  fill: none;
+  stroke: rgba(26, 15, 31, 0.15);
+  stroke-width: 4;
+  transform: translate(4px, 10px);
+}
+.arc__post {
+  fill: var(--hi);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.arc__item {
+  position: relative;
+  z-index: 1;
+}
+.piece {
+  display: block;
+  filter: drop-shadow(3px 5px 0 rgba(26, 15, 31, 0.18));
+}
+.arc__serial {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.arc__meta {
+  display: flex;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.arc__price {
+  padding: 1px 10px;
+  border: var(--line-thin) solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-weight: 900;
+}
+.arc__more,
+.arc__note,
+.arc__empty {
+  text-align: center;
+  font-weight: 800;
+  padding: 24px 0;
+}
+.arc__empty {
+  font-family: var(--f-display);
+  font-size: var(--fs-h3);
+  padding: 80px var(--pad);
+}
+@media (max-width: 560px) {
+  .arc__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 10px;
+    row-gap: calc(36px + var(--sag, 0px));
+  }
+}
+
+/* a shared receipt */
+.share__grid {
+  display: grid;
+  gap: clamp(24px, 4vw, 56px);
+  justify-content: center;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .share__grid {
+    grid-template-columns: auto auto;
+  }
+}
+.share__piece {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 0;
+  font-weight: 900;
+}
+.share__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* desktop: tilted cards meet the container edges */
+@media (min-width: 768px) {
+  .arc__grid {
+    padding-inline: calc(var(--pad) + 13px);
+  }
+}
+/* desktop: title left, the live counter on the right edge of the container */
+@media (min-width: 1000px) {
+  .arc__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .arc__head > :not(.arc__counter) {
+    grid-column: 1;
+  }
+  .arc__counter {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    justify-self: end;
+  }
+}
+
+/* loading: paper-pale skeleton cards, so the page is never blank */
+.arc__item--skel .arc__card {
+  pointer-events: none;
+}
+.skel {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(26, 15, 31, 0.07) 0 40%, rgba(26, 15, 31, 0.13) 50%, rgba(26, 15, 31, 0.07) 60% 100%) 0 0 / 300% 100%;
+  animation: skel 1.3s linear infinite;
+}
+.skel--sock {
+  width: 62%;
+  aspect-ratio: 130 / 162;
+  margin: 6px auto 8px;
+  border-radius: 40% 40% 30% 30%;
+}
+.skel--line {
+  width: 60%;
+  height: 14px;
+  margin: 6px auto 0;
+}
+.skel--short {
+  width: 36%;
+}
+@keyframes skel {
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
+.arc__more {
+  display: flex;
+  justify-content: center;
+}
+.arc__more-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border: var(--line) solid var(--ink);
+  border-radius: 999px;
+  background: var(--hi);
+  box-shadow: var(--shadow-sm);
+  font: inherit;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+}
+.arc__more-btn:active {
+  translate: 2px 2px;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  html .arc__grid {
+    row-gap: calc(36px + var(--sag, 0px));
+  }
+}

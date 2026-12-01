@@ -1,0 +1,335 @@
+/* Phone spacing pass (≤767px only; desktop untouched). Loaded last; `html body` outranks the earlier
+   phone rules. Every number below was measured in the browser (scripts/qa-mobile-pass.mjs). */
+@media (max-width: 767px) {
+  /* ---- 1. hero top: header → pill 20, pill → H1 12, H1 → washer 20; H1 fills ~92% of the column ---- */
+  html body .hero2 {
+    gap: 0;
+    /* the pill is tilted: its visible top sits 5px above its box's padding edge */
+    padding-top: calc(var(--nav-reserve) + 25px);
+    /* 3. CTAs → dashed divider: 40 */
+    padding-bottom: 40px;
+  }
+  html body .hero2__kicker {
+    margin: 0;
+    line-height: 1;
+  }
+  html body .hero2__peek {
+    margin-top: 17px; /* 12 visible: the tilted pill's low corner hangs 5px under its box */
+  }
+  html body .hero2__title,
+  html body .hero2__alt {
+    /* measured: at 15.1vw "No refunds." spans 92% of the column (13.5vw only reached 82%) */
+    font-size: clamp(48px, 15.1vw, 66px);
+  }
+  html body .hero2__machine {
+    margin-top: 20px;
+  }
+
+  /* ---- 2. under the washer: washer → hint 16, hint → copy 24, copy → CTAs 20 ---- */
+  html body .washer__hint {
+    margin: 16px 0 0;
+    line-height: 1.2;
+  }
+  html body .hero2__lead {
+    margin-top: 24px;
+  }
+  html body .hero2__ctas {
+    margin-top: 20px;
+  }
+
+  /* ---- 3. the dashed divider sits midway: 40 above (hero padding) and 40 below ---- */
+  html body .teaser {
+    padding-top: calc(var(--line) + 36px); /* the eyebrow's line box starts 4px above its letters' box */
+  }
+
+  /* ---- 4. the line-up as one sock + swatches (TeaserPicker); no swipe row, no "swipe →" ---- */
+  html body .teaser__line .snapdots,
+  html body .teaser__line .snaphint {
+    display: none;
+  }
+  .tpick {
+    display: grid;
+    justify-items: center;
+  }
+  /* the line + the hanging sock: one stage that takes sideways drags (vertical swipes still scroll) */
+  .tpick__stage {
+    position: relative;
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .tpick__line {
+    width: 72%;
+    height: 24px;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .tpick__rope {
+    display: block;
+    overflow: visible;
+  }
+  .tpick__rope path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .tpick__rope circle {
+    fill: var(--hi);
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .tpick__sock {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: center;
+    width: 52vw;
+    max-width: 240px;
+    /* the peg's grip (14px into it) sits exactly on the line (12px into its strip) */
+    margin: -26px 0 0;
+    transform-origin: 50% 14px;
+    will-change: transform;
+  }
+  .tpick__peg {
+    position: relative;
+    z-index: 3;
+    width: 18px;
+    height: auto;
+    margin-bottom: -8px;
+  }
+  .tpick__peg rect {
+    fill: var(--pink);
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .tpick__peg path {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .tpick__peg circle {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .tpick__sock img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink)) drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))
+      drop-shadow(5px 6px 0 rgba(26, 15, 31, 0.18));
+  }
+  /* sock → swatches 20, swatches → name/price 16, name/price → buttons 16 (measured on the boxes) */
+  .tpick__swatches {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px; /* 20 visible: the sock hangs 4px lower than its box (the pin's weight on the line) */
+  }
+  .tpick__swatch {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+  }
+  .tpick__swatch span {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: var(--line-thin) solid var(--ink);
+    background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%);
+  }
+  .tpick__swatch.is-on span {
+    width: 36px;
+    height: 36px;
+    box-shadow:
+      0 0 0 2px var(--cream),
+      0 0 0 4px var(--ink);
+  }
+  .tpick__info {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    align-content: center;
+    margin-top: 16px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .tpick__name {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 24px;
+    line-height: 1.1;
+  }
+  .tpick__price {
+    margin: 0;
+    font-weight: 900;
+    font-size: 16px;
+    line-height: 1.1;
+  }
+  .tpick__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .tpick__add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border: var(--line) solid var(--ink);
+    border-radius: 999px;
+    background: var(--hi);
+    box-shadow: 3px 3px 0 var(--ink);
+    font-weight: 900;
+    font-size: 15px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .tpick__add.is-in {
+    background: var(--paper);
+  }
+  html body .tpick__pull {
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  /* paragraph → line 24 (the posts' tops) */
+  html body .teaser__head {
+    margin-bottom: 0;
+  }
+  html body .teaser__line {
+    margin-top: 20px; /* + the posts' 4px inset in the line's strip = 24 */
+  }
+  /* buttons → counter 24; counter → "Laundry Day." 56 */
+  html body .teaser__foot {
+    margin-top: 24px;
+  }
+  html body .teaser {
+    padding-bottom: 0;
+  }
+  html body .laundry-sec {
+    padding-top: 56px;
+  }
+  /* the counter as three stats: value (18px bold) over label (12px caps); no sentence, no "·" */
+  html body .teaser__counter {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start; /* the three values share one baseline row, labels hang under them */
+    gap: 8px;
+    width: 100%;
+    padding: 12px 8px;
+    border-radius: 16px;
+    text-align: center;
+  }
+  html body .teaser__counter > [aria-hidden='true'],
+  html body .teaser__counter .labor__dot {
+    display: none;
+  }
+  html body .teaser__counter > span {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  html body .teaser__counter b {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+
+  html body .mpdp__pull {
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---- 5. MISSING: tabs → "NOTICE BOARD" 56, eyebrow → H2 8, H2 → body 12, body → counter 20,
+          bottom padding 56 (the tabs' tilt hangs below the poster's box, measured: see --tab-hang) ---- */
+  html body .missing {
+    padding-bottom: 56px;
+  }
+  html body .missing__inner {
+    row-gap: 0;
+  }
+  html body .missing__side {
+    gap: 0;
+    min-height: 0;
+    margin-top: 61px; /* 56 visible: the tilted tabs hang 5px below the poster's box */
+  }
+  html body .missing__side > .kicker {
+    margin: 0;
+  }
+  html body .missing__side > .h3 {
+    margin: 8px 0 0;
+  }
+  html body .missing__side > .lead {
+    margin: 12px 0 0;
+  }
+  html body .missing__side > .missing__count,
+  html body .missing__side > .missing__out {
+    margin: 20px 0 0;
+  }
+
+  /* ---- 6. footer: wave → heading 56, heading (32px) → form card 28 ---- */
+  html body .foot__title {
+    font-size: 32px;
+    line-height: 1.05;
+    margin: 0;
+  }
+  html body .foot__inner {
+    padding-top: 17px; /* + the footer's own 40px top padding, under a wave that ends 1px in = 56 */
+  }
+  html body .foot__top {
+    gap: 32px; /* 28 visible: the form card's 1.2° tilt lifts its corner 4px above its box */
+  }
+
+  /* ---- 7. /atelier picked: "← Back to the line" on its own row 12px under the header, the line ≥ 24px below ---- */
+  html body .atl__back {
+    top: 6px; /* the room starts 6px under the header */
+    left: var(--pad);
+  }
+  html body .atl.is-active .atl__line {
+    /* clear the button by its whole stage box (the posts sit 37px into it), and leave a band between
+       the button and the line for the stage message */
+    margin-top: 64px;
+  }
+  /* the stage message lives in that band (button bottom 50 → knobs 101), centred, one line; the floor
+     below is reserved for the heap and the thread */
+  html body .atl__msg {
+    top: 58px;
+    bottom: auto;
+    padding: 4px 16px;
+    font-size: 26px; /* AtelierPage.fitMsg steps it down to fit, never under 18px */
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    z-index: 5;
+  }
+}

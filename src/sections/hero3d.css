@@ -1,0 +1,135 @@
+/* 3D hero: one big washer, the logo huge behind it, a few small words around it */
+.h3d {
+  position: relative;
+  height: max(620px, 100svh);
+  overflow: clip;
+  isolation: isolate;
+}
+.h3d__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 6vh;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: min(36vw, 60vh);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  color: var(--pink);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: none;
+}
+.h3d__stage {
+  position: absolute;
+  inset: calc(var(--nav-h, 76px) + 8px) 0 0;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.h3d__stage:active { cursor: grabbing; }
+.h3d__stage:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+.h3d__stage canvas { position: absolute !important; inset: 0; }
+.h3d__poster {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  height: 84%;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.h3d__stage.is-ready .h3d__poster { opacity: 0; }
+
+.h3d__line {
+  position: absolute;
+  z-index: 2;
+  right: var(--pad);
+  top: calc(var(--nav-h, 76px) + 40px);
+  text-align: right;
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.h3d__line p { margin: 0; }
+.h3d__price { color: var(--green); }
+
+.h3d__spin {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - min(30vh, 34vw));
+  top: calc(var(--nav-h, 76px) + 56px);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--hi);
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: -8deg;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--ink);
+  animation: h3d-wiggle 2.6s ease-in-out infinite;
+}
+.h3d__spin.is-going { animation: none; }
+.h3d__spin i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--green); transition: width 0.15s; }
+.h3d__spin-ico { display: inline-block; font-size: 1.1em; }
+@keyframes h3d-wiggle { 0%, 100% { rotate: -8deg; } 50% { rotate: -2deg; } }
+
+.h3d__result {
+  position: absolute;
+  z-index: 3;
+  left: var(--pad);
+  top: calc(var(--nav-h, 76px) + 48px);
+  max-width: 340px;
+  padding: 16px 20px;
+  background: var(--green);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  rotate: -2deg;
+  animation: h3d-in 0.45s 0.35s var(--spring, ease-out) both;
+}
+@keyframes h3d-in { from { opacity: 0; translate: 0 14px; } }
+.h3d__eyebrow { margin: 0; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hi); }
+.h3d__head { margin: 2px 0 12px; font-family: var(--f-display); font-size: 1.6rem; line-height: 1; }
+.h3d__acts { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.h3d__where { background: var(--hi); color: var(--ink); padding: 9px 14px; border-radius: 999px; border: 2px solid var(--ink); font-weight: 900; font-size: 0.92rem; text-decoration: none; }
+.h3d__again { background: none; border: 0; color: var(--cream); font-weight: 800; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 4px; padding: 10px 2px; }
+
+.h3d__ctas {
+  position: absolute;
+  z-index: 3;
+  right: var(--pad);
+  bottom: clamp(24px, 6vh, 64px);
+  display: flex;
+  gap: 14px;
+}
+
+@media (max-width: 767px) {
+  .h3d { height: max(640px, 100svh); }
+  .h3d__logo { font-size: 33vw; place-items: start center; padding-top: calc(var(--nav-h, 64px) + 70px); }
+  .h3d__stage { inset: calc(var(--nav-h, 64px) + 90px) 0 160px; }
+  .h3d.is-open .h3d__line { display: none; }
+  .h3d__line { top: auto; right: auto; left: var(--pad); bottom: 92px; text-align: left; font-size: 0.75rem; }
+  .h3d__spin { left: auto; right: var(--pad); top: calc(var(--nav-h, 64px) + 28px); }
+  .h3d__ctas { left: var(--pad); right: var(--pad); bottom: 20px; }
+  .h3d__ctas > * { flex: 1; min-width: 0; padding-inline: 10px !important; font-size: 0.72rem !important; }
+  .h3d__result { top: auto; left: var(--pad); right: var(--pad); bottom: 78px; max-width: none; padding: 12px 16px; }
+  .h3d__head { font-size: 1.3rem; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .h3d__spin { animation: none; } .h3d__result { animation: none; } }

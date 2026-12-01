@@ -1,0 +1,181 @@
+.btn {
+  --bg: var(--hi);
+  --fg: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0.85rem 1.7rem;
+  border: var(--line) solid var(--ink);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-family: var(--f-body);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.12s var(--ease), background-color 0.2s;
+  will-change: transform;
+}
+.btn:active {
+  box-shadow: 0 0 0 var(--ink);
+}
+.btn--hi {
+  --bg: var(--hi);
+}
+.btn--pink {
+  --bg: var(--pink);
+}
+.btn--green {
+  --bg: var(--green);
+  --fg: var(--cream);
+}
+.btn--paper {
+  --bg: var(--paper);
+}
+
+/* sticker: slightly irregular blob, like a die-cut sticker */
+.btn--sticker {
+  border-radius: 20px 26px 18px 28px / 26px 18px 28px 20px;
+}
+.btn--sticker::before {
+  /* the white die-cut margin around a sticker */
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+
+/* care label: sewn-on satin label with stitching and a wash symbol */
+.btn--care {
+  --bg: var(--paper);
+  border-radius: 6px;
+  padding-inline: 1.3rem 1.6rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+}
+.btn--care::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 3px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.btn__care-icon {
+  width: 26px;
+  height: auto;
+  flex: none;
+}
+.btn--ghost {
+  --bg: transparent;
+  box-shadow: none;
+  border-radius: 999px;
+}
+.btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* "thread": the signature button for every way into the Atelier (Pull a thread / Enter the Atelier /
+   Pull your own). Brand green, cream type, a cream stitch inside, and a short pink 2-ply yarn tail off
+   the bottom-right corner that idles in a gentle wiggle and stretches out when pressed or hovered. */
+.btn--thread {
+  --bg: #1f5b3a;
+  --fg: #fbf1e8;
+  border-radius: 16px;
+  letter-spacing: 0.08em;
+  overflow: visible;
+}
+.btn--thread::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed #fbf1e8;
+  border-radius: 11px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.btn__tail {
+  position: absolute;
+  right: 18px;
+  top: calc(100% - 6px);
+  width: 14px;
+  height: 30px;
+  transform-origin: 50% 0;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.btn__tail svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 0;
+}
+.btn__ply {
+  stroke-width: 3.2;
+}
+.btn__ply--a {
+  stroke: #f4a9bc;
+}
+.btn__ply--b {
+  stroke: #e08aa2;
+}
+/* a thin ink edge under both plies so the tail reads on any background */
+.btn__tail svg {
+  filter: drop-shadow(0.8px 0 0 var(--ink)) drop-shadow(-0.8px 0 0 var(--ink)) drop-shadow(0 0.8px 0 var(--ink));
+}
+.btn--thread:hover .btn__tail,
+.btn--thread:focus-visible .btn__tail,
+.btn--thread:active .btn__tail {
+  /* pulled: ~10px longer, then it snaps back on the spring */
+  transform: scaleY(1.34) rotate(-8deg);
+  transition-duration: 0.22s;
+  transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn__tail svg {
+    animation: tail-wiggle 2.6s ease-in-out infinite;
+  }
+}
+@keyframes tail-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 7deg;
+  }
+  60% {
+    rotate: -5deg;
+  }
+}
+
+/* a tail you can pull (nav pill, phone pill, hero "Enter the Atelier"): it takes pointer input over a
+   generous invisible area around the yarn */
+.btn__tail--pull {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.btn__tail--pull::before {
+  content: '';
+  position: absolute;
+  inset: -6px -14px -16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn__tail--pull {
+    pointer-events: none;
+  }
+}
