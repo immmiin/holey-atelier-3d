@@ -1,10 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { logoColor, money, sockSrc } from '../data/products.js';
 import { pushAccent } from '../lib/accent.js';
 import { reducedMotion } from '../lib/scroll.js';
 import Peek from './Peek.jsx';
 import './clothesline.css';
+import { webglOk } from '../three/clay.js';
+
+const RopeLayer = lazy(() => import('../three/RopeLayer.jsx'));
 
 /* ---------------------------------------------------------------
    A slack rope (verlet chain) pinned at two posts, with socks hanging
@@ -96,6 +99,9 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
   const rope = useRef(null);
   const shadow = useRef(null);
   const ropeHi = useRef(null);
+  const ropeData = useRef(null);
+  const [gl] = useState(webglOk);
+  const [rope3d, setRope3d] = useState(false);
   const sockEls = useRef([]);
   const dragged = useRef(false);
   const navigate = useNavigate();
@@ -200,13 +206,16 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
       rope.current?.setAttribute('d', d);
       shadow.current?.setAttribute('d', d);
       ropeHi.current?.setAttribute('d', d);
+      ropeData.current = { px, py, n: N };
       // levelTags: every price tag hangs on one baseline, its string longer where the rope rides higher
       const low = levelTags ? Math.max(...pins.map((k) => py[k])) : 0;
       pins.forEach((k, i) => {
         const el = sockEls.current[i];
         if (!el) return;
         if (levelTags) el.style.setProperty('--tag-drop', `${(low - py[k]).toFixed(1)}px`);
-        el.style.transform = `translate3d(${(px[k] - sockW / 2).toFixed(1)}px, ${(py[k] - PEG_TOP).toFixed(1)}px, 0) rotate(${socks[i].th.toFixed(4)}rad)`;
+        // a swinging sock also turns a little toward you (perspective), so the line has depth
+        const turn = Math.max(-28, Math.min(28, socks[i].om * 9));
+        el.style.transform = `translate3d(${(px[k] - sockW / 2).toFixed(1)}px, ${(py[k] - PEG_TOP).toFixed(1)}px, 0) rotate(${socks[i].th.toFixed(4)}rad) perspective(700px) rotateY(${turn.toFixed(2)}deg)`;
       });
     };
 
@@ -430,7 +439,7 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
     >
       <div
         ref={stage}
-        className="cl__stage"
+        className={`cl__stage ${rope3d ? 'has-rope3d' : ''}`}
         style={geo ? { width: geo.stageW, height: geo.height, '--sock-w': `${geo.sockW}px`, '--sock-h': `${geo.sockH}px` } : { height: 420 }}
       >
         <svg className="cl__rope" width={geo?.stageW || 0} height={geo?.height || 0} aria-hidden="true">
@@ -445,6 +454,11 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
             </>
           )}
         </svg>
+        {gl && geo && (
+          <Suspense fallback={null}>
+            <RopeLayer data={ropeData} width={geo.stageW} height={geo.height} ropeY={ROPE_Y} pad={geo.pad} postH={22} onReady={() => setRope3d(true)} />
+          </Suspense>
+        )}
         {geo &&
           items.map((p, i) => (
             <Sock

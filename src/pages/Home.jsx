@@ -1,6 +1,6 @@
 import Hero from '../sections/Hero3D.jsx';
 import AtelierTeaser from '../sections/AtelierTeaser.jsx';
-import LaundryDay from '../sections/LaundryDay.jsx';
+import LaundryDive from '../sections/LaundryDive.jsx';
 import Missing from '../sections/Missing.jsx';
 import Receipts from '../sections/Receipts.jsx';
 import Seam from '../components/Seam.jsx';
@@ -14,9 +14,9 @@ export default function Home() {
       <Hero />
       <AtelierTeaser />
       <Seam />
-      <LaundryDay />
+      <LaundryDive />
       <Missing />
-      <Receipts />
+      <Receipts printer />
       <Seam />
     </>
   );

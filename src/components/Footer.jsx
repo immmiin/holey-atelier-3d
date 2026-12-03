@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { products } from '../data/products.js';
 import Btn from './Btn.jsx';
 import { Instagram, TikTok, XLogo } from './Icons.jsx';
-import HolePunchLogo from './HolePunchLogo.jsx';
+import LostBasket from './LostBasket.jsx';
 import SnapDots from './SnapDots.jsx';
 import './footer.css';
 
@@ -116,7 +116,7 @@ export default function Footer() {
           </TagList>
           </div>
           <SnapDots scroller={tagRow} count={3} label="Link group" />
-          <HolePunchLogo />
+          <LostBasket />
         </div>
 
         <div className="foot__bottom">

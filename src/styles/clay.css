@@ -179,25 +179,203 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- footer: the wordmark, in clay ---------- */
-.foot__bubble--clay {
-  width: clamp(240px, 32vw, 470px);
-  transform-origin: 50% 85%;
+/* ---------- 3D prop stages (printer, basket, laundry window) ---------- */
+.clay-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .foot__bubble--clay {
-    animation: clay-squish 4.8s ease-in-out infinite;
+.clay-stage canvas {
+  position: absolute !important;
+  inset: 0;
+}
+.clay-stage__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease);
+}
+.clay-stage.is-ready .clay-stage__poster {
+  opacity: 0;
+}
+
+/* ---------- Receipts: the printer that prints them ---------- */
+.rv--printer .rv__head {
+  display: grid;
+  grid-template-columns: 1fr minmax(280px, 440px);
+  align-items: end;
+  gap: clamp(16px, 4vw, 64px);
+}
+.rv__printer {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.rv__printer .clay-stage {
+  height: clamp(320px, 32vw, 440px);
+}
+.rv__print {
+  min-height: 46px;
+  padding: 0.6rem 1.3rem;
+  border: var(--line) solid var(--ink);
+  border-radius: 999px;
+  background: var(--pink) var(--clay-sheen);
+  box-shadow: var(--shadow-sm);
+  font: 900 0.9rem/1 var(--f-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s var(--spring), box-shadow 0.12s;
+}
+.rv__print:hover {
+  transform: rotate(-2deg) scale(1.04);
+}
+.rv__print:disabled {
+  opacity: 0.75;
+  cursor: progress;
+}
+.rv__printer-note {
+  margin: 0;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+@media (max-width: 760px) {
+  .rv--printer .rv__head {
+    grid-template-columns: 1fr;
+  }
+  .rv__printer .clay-stage {
+    height: 300px;
   }
 }
-@keyframes clay-squish {
-  0%,
-  100% {
-    transform: scale(1, 1) rotate(0deg);
+
+/* ---------- footer: the lost-and-found basket ---------- */
+.lostbin {
+  margin-left: auto;
+  width: clamp(280px, 34vw, 500px);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  align-self: center;
+}
+.lostbin__stage {
+  height: clamp(260px, 28vw, 400px);
+}
+.lostbin__btn {
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border: var(--line) solid var(--ink);
+  border-radius: 999px;
+  background: var(--hi) var(--clay-sheen);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  font: 900 0.85rem/1 var(--f-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s var(--spring);
+}
+.lostbin__btn:hover {
+  transform: rotate(2deg) scale(1.04);
+}
+.lostbin__count {
+  margin: 0;
+  font-weight: 800;
+  color: var(--cream);
+}
+@media (max-width: 700px) {
+  .lostbin {
+    margin-inline: auto;
+    width: 100%;
   }
-  45% {
-    transform: scale(1.02, 0.975) rotate(-1.2deg);
-  }
-  70% {
-    transform: scale(0.99, 1.02) rotate(0.8deg);
+}
+
+/* ---------- Laundry Day: the scroll dive into the washer ---------- */
+.dive {
+  position: relative;
+  height: 260vh;
+  background: var(--cream);
+}
+.dive.is-still {
+  height: auto;
+}
+.dive__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.dive.is-still .dive__sticky {
+  position: relative;
+}
+.dive__stage {
+  position: absolute;
+  inset: 0;
+}
+.dive__cap {
+  position: absolute;
+  z-index: 2;
+  top: clamp(90px, 12vh, 130px);
+  left: max(var(--pad), (100% - var(--max)) / 2);
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+}
+.dive__hint,
+.dive__note {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: opacity 0.4s var(--ease);
+}
+.dive__hint {
+  bottom: 32px;
+}
+.dive__note {
+  bottom: 28px;
+}
+.dive__pause {
+  position: absolute;
+  z-index: 2;
+  right: max(var(--pad), (100% - var(--max)) / 2);
+  bottom: 28px;
+  width: 48px;
+  height: 48px;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper) var(--clay-sheen);
+  box-shadow: var(--shadow-sm);
+  font-weight: 900;
+  cursor: pointer;
+  transition: opacity 0.4s var(--ease);
+}
+
+/* ---------- clothesline: the 3D cord + posts take over from the svg line ---------- */
+.cl__stage.has-rope3d .cl__rope-line,
+.cl__stage.has-rope3d .cl__rope-hi,
+.cl__stage.has-rope3d .cl__post {
+  display: none;
+}
+.cl__rope3d {
+  z-index: 0;
+}
+.cl__sock {
+  z-index: 1;
+}
+@media (max-width: 760px) {
+  .dive__note,
+  .dive__hint {
+    left: var(--pad);
+    right: 84px;
+    translate: none;
+    white-space: normal;
   }
 }
