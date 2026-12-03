@@ -63,11 +63,7 @@ function Sock({ p, i, refs, dragged, onHover, onQuickAdd, onPick, picked }) {
       onKeyDown={(e) => e.key === ' ' && (e.preventDefault(), onQuickAdd(null, p))}
     >
       <span className="cl__body">
-      <svg className="cl__peg" viewBox="0 0 26 54" aria-hidden="true">
-        <rect x="3" y="2" width="20" height="50" rx="7" />
-        <path d="M13 6v42" />
-        <circle cx="13" cy="20" r="3.2" />
-      </svg>
+      <img className="cl__peg" src={i % 2 ? '/clay/peg-pink.webp' : '/clay/peg-yel.webp'} alt="" width="113" height="224" draggable="false" />
       <img className="cl__img" src={sockSrc(p.n, 400)} alt="" width="400" height="500" draggable="false" />
       <span className="cl__tag">
         <Peek
@@ -99,6 +95,7 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
   const stage = useRef(null);
   const rope = useRef(null);
   const shadow = useRef(null);
+  const ropeHi = useRef(null);
   const sockEls = useRef([]);
   const dragged = useRef(false);
   const navigate = useNavigate();
@@ -202,6 +199,7 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
       for (let k = 1; k < N; k++) d += `L${px[k].toFixed(1)} ${py[k].toFixed(1)}`;
       rope.current?.setAttribute('d', d);
       shadow.current?.setAttribute('d', d);
+      ropeHi.current?.setAttribute('d', d);
       // levelTags: every price tag hangs on one baseline, its string longer where the rope rides higher
       const low = levelTags ? Math.max(...pins.map((k) => py[k])) : 0;
       pins.forEach((k, i) => {
@@ -438,6 +436,8 @@ export default function Clothesline({ items, onHover, className = '', onPick, pi
         <svg className="cl__rope" width={geo?.stageW || 0} height={geo?.height || 0} aria-hidden="true">
           <path ref={shadow} className="cl__rope-shadow" />
           <path ref={rope} className="cl__rope-line" />
+          {/* twisted-cord highlight: the same path, re-drawn from the rope's d by the sim */}
+          <path ref={ropeHi} className="cl__rope-hi" />
           {geo && (
             <>
               <circle className="cl__post" cx={geo.pad} cy={ROPE_Y} r="9" />

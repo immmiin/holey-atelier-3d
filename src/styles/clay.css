@@ -1,0 +1,203 @@
+/* =====================================================================
+   CLAY PASS — the page under the 3D washer speaks the same material language:
+   same ink line, but light from the top-left and soft floor shadows in the
+   washer's shadow colour (#5a3d48) instead of flat sticker offsets.
+   Loaded last (main.jsx). Only the 3D site carries this file.
+   ===================================================================== */
+:root {
+  --clay-shade: 90, 61, 72;
+  --shadow: 3px 4px 0 var(--ink), 0 18px 26px -12px rgba(var(--clay-shade), 0.5);
+  --shadow-lg: 5px 6px 0 var(--ink), 0 30px 42px -18px rgba(var(--clay-shade), 0.55);
+  --shadow-sm: 2px 3px 0 var(--ink), 0 10px 16px -9px rgba(var(--clay-shade), 0.45);
+  --clay-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 48%, rgba(26, 15, 31, 0.07));
+  /* the running stitch, now actual yarn (Blender render, 13px period like the old dash) */
+  --dash-line: url('/clay/stitch.png') repeat-x left center / 68px 13px;
+}
+
+/* ---------- buttons & chips: a little dome of light, like the washer's buttons ---------- */
+.btn,
+.cl__tag,
+.laundry__pause,
+.h3d__spin,
+.tagcard {
+  background-image: var(--clay-sheen);
+}
+.btn:active {
+  box-shadow: 0 2px 0 var(--ink), 0 6px 10px -6px rgba(var(--clay-shade), 0.5);
+}
+
+/* ---------- seams: yarn stitches + a few bubbles drifting off the line ---------- */
+.seam {
+  height: 34px;
+}
+.seam__line,
+.teaser::before {
+  height: 13px;
+}
+.teaser::before {
+  top: -4px;
+}
+.seam__loose {
+  stroke-width: 3.2;
+}
+.seam__bub {
+  position: absolute;
+  width: var(--d, 18px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 16%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.25) 48%, rgba(244, 169, 188, 0.75) 64%, rgba(169, 198, 238, 0.8) 78%, rgba(245, 245, 106, 0.6) 90%, rgba(26, 15, 31, 0.45) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(26, 15, 31, 0.5), 2px 6px 6px -3px rgba(var(--clay-shade), 0.3);
+  pointer-events: none;
+}
+.seam {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seam__bub {
+    animation: seam-bub var(--t, 7s) ease-in-out infinite;
+  }
+}
+@keyframes seam-bub {
+  50% {
+    translate: 6px -12px;
+  }
+}
+
+/* ---------- clothesline: clay pegs, a twisted cord, socks that cast a real shadow ---------- */
+.cl__peg {
+  display: block;
+  margin-inline: auto;
+  width: calc(var(--sock-w) * 0.19);
+  min-width: 22px;
+  height: auto;
+  margin-bottom: calc(var(--sock-w) * -0.2);
+  filter: drop-shadow(3px 8px 5px rgba(var(--clay-shade), 0.32));
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.cl__rope-line {
+  stroke-width: 5;
+}
+.cl__rope-hi {
+  fill: none;
+  stroke: #f3e3d4;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 3 5;
+  transform: translate(-0.6px, -0.9px);
+  opacity: 0.9;
+}
+.cl__rope-shadow {
+  stroke: rgba(var(--clay-shade), 0.16);
+  stroke-width: 7;
+  transform: translate(6px, 18px);
+  filter: blur(3px);
+}
+.cl__post {
+  fill: var(--hi);
+  filter: drop-shadow(2px 5px 3px rgba(var(--clay-shade), 0.35));
+}
+.cl__img {
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 -1.5px 0 var(--ink))
+    drop-shadow(10px 22px 12px rgba(var(--clay-shade), 0.3));
+}
+
+/* ---------- Laundry Day: the film plays behind a washer window ---------- */
+.laundry {
+  border-radius: 44px;
+  box-shadow: var(--shadow-lg);
+  isolation: isolate;
+}
+.laundry::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  /* clay bezel + inner ink ring + glass curvature */
+  box-shadow:
+    inset 0 0 0 clamp(8px, 1.4vw, 16px) #f6e9dd,
+    inset 0 0 0 calc(clamp(8px, 1.4vw, 16px) + 3px) var(--ink),
+    inset 0 22px 34px -6px rgba(26, 15, 31, 0.38),
+    inset 0 -10px 24px -10px rgba(255, 255, 255, 0.3);
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.16) 34%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 3%);
+}
+.laundry__pause,
+.laundry__tap {
+  z-index: 2;
+}
+.laundry__pause {
+  right: clamp(26px, 3vw, 44px);
+  bottom: clamp(26px, 3vw, 44px);
+}
+@media (max-width: 767px) {
+  .laundry {
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+  }
+}
+
+/* ---------- MISSING: a real sheet pinned to the wall ---------- */
+.poster {
+  box-shadow: 4px 5px 0 var(--ink), 0 40px 46px -22px rgba(0, 0, 0, 0.55);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 30%),
+    linear-gradient(0deg, rgba(26, 15, 31, 0.07), rgba(26, 15, 31, 0) 16%),
+    var(--paper);
+}
+.poster__pin {
+  top: 4px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 0;
+  background: url('/clay/pin.webp') center / contain no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(3px 6px 3px rgba(0, 0, 0, 0.3));
+  z-index: 2;
+}
+.poster__pin--l {
+  left: 6px;
+}
+.poster__pin--r {
+  right: 6px;
+}
+
+/* ---------- Receipts: paper with a little curl ---------- */
+.rv__item {
+  filter: drop-shadow(0 18px 16px rgba(var(--clay-shade), 0.2)) drop-shadow(0 2px 2px rgba(26, 15, 31, 0.14));
+}
+.rv__paper {
+  background-image:
+    linear-gradient(90deg, rgba(60, 40, 30, 0.1), rgba(60, 40, 30, 0) 9%, rgba(60, 40, 30, 0) 88%, rgba(60, 40, 30, 0.09)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 12%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- footer: the wordmark, in clay ---------- */
+.foot__bubble--clay {
+  width: clamp(240px, 32vw, 470px);
+  transform-origin: 50% 85%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foot__bubble--clay {
+    animation: clay-squish 4.8s ease-in-out infinite;
+  }
+}
+@keyframes clay-squish {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.02, 0.975) rotate(-1.2deg);
+  }
+  70% {
+    transform: scale(0.99, 1.02) rotate(0.8deg);
+  }
+}

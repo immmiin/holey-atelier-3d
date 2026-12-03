@@ -33,7 +33,7 @@ export default function HolePunchLogo() {
   return (
     <div className="punch">
       <button ref={box} type="button" className="punch__logo" onClick={punch} aria-label={`Holey logo. Click to punch a hole. ${n} so far.`}>
-        <img className="foot__bubble" src="/logo/holey_05_bubble-pink.svg" alt="" width="1620" height="930" loading="lazy" />
+        <img className="foot__bubble foot__bubble--clay" src="/clay/logo-clay.webp" srcSet="/clay/logo-clay-sm.webp 540w, /clay/logo-clay.webp 1081w" sizes="(max-width: 760px) 70vw, 460px" alt="" width="1081" height="673" loading="lazy" />
         {holes.map(([x, y, s], i) => (
           <span key={i} className="punch__hole" style={{ left: `${x * 100}%`, top: `${y * 100}%`, '--s': 0.8 + s * 0.5, '--r': `${s * 360}deg` }} aria-hidden="true" />
         ))}
