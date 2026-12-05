@@ -110,8 +110,9 @@ function Inner() {
       const g = ring.current;
       if (!h || !g) return;
       h.style.transform = t;
-      // the cursor no longer reveals anything by itself: only peek hotspots open a lens
-      h.style.maskSize = h.style.webkitMaskSize = '0px 0px';
+      // the hole shows the pink knit underneath wherever it goes (over a peek hotspot the hotspot's own lens does it)
+      const m = s.peek ? '0px 0px' : `${size.toFixed(1)}px ${size.toFixed(1)}px`;
+      h.style.maskSize = h.style.webkitMaskSize = m;
       // the pink layer is pinned to the viewport, so the hole reveals it rather than dragging it along
       const bx = Math.round(-left);
       const by = Math.round(-top);

@@ -202,20 +202,26 @@
   opacity: 0;
 }
 
-/* ---------- Receipts: the printer that prints them ---------- */
+/* ---------- Receipts: one column — title, the printer, and what it printed spilling out below ---------- */
 .rv--printer .rv__head {
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 440px);
-  align-items: end;
-  gap: clamp(16px, 4vw, 64px);
+  justify-items: center;
+  text-align: center;
+  gap: 0;
+  margin-bottom: clamp(8px, 1.5vw, 20px);
+}
+.rv--printer .rv__head-text .kicker {
+  margin-bottom: 4px;
 }
 .rv__printer {
   display: grid;
   justify-items: center;
-  gap: 10px;
+  gap: 8px;
+  width: min(100%, 460px);
+  margin-top: clamp(-10px, -1vw, 0px);
 }
 .rv__printer .clay-stage {
-  height: clamp(320px, 32vw, 440px);
+  height: clamp(300px, 30vw, 420px);
 }
 .rv__print {
   min-height: 46px;
@@ -242,12 +248,19 @@
   font-weight: 800;
   font-size: 0.9rem;
 }
+/* the four reviews fan out under the printer, like the pile it already printed */
+.rv--printer .rv__row {
+  padding-top: clamp(10px, 2vw, 26px);
+}
+@media (min-width: 1101px) {
+  .rv--printer .rv__item:nth-child(1) { translate: 0 18px; }
+  .rv--printer .rv__item:nth-child(2) { translate: 0 0; }
+  .rv--printer .rv__item:nth-child(3) { translate: 0 6px; }
+  .rv--printer .rv__item:nth-child(4) { translate: 0 22px; }
+}
 @media (max-width: 760px) {
-  .rv--printer .rv__head {
-    grid-template-columns: 1fr;
-  }
   .rv__printer .clay-stage {
-    height: 300px;
+    height: 280px;
   }
 }
 
@@ -292,72 +305,6 @@
   }
 }
 
-/* ---------- Laundry Day: the scroll dive into the washer ---------- */
-.dive {
-  position: relative;
-  height: 260vh;
-  background: var(--cream);
-}
-.dive.is-still {
-  height: auto;
-}
-.dive__sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-.dive.is-still .dive__sticky {
-  position: relative;
-}
-.dive__stage {
-  position: absolute;
-  inset: 0;
-}
-.dive__cap {
-  position: absolute;
-  z-index: 2;
-  top: clamp(90px, 12vh, 130px);
-  left: max(var(--pad), (100% - var(--max)) / 2);
-  margin: 0;
-  font-family: var(--f-display);
-  font-size: var(--fs-h3);
-  line-height: 1.05;
-}
-.dive__hint,
-.dive__note {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  translate: -50% 0;
-  margin: 0;
-  font-weight: 800;
-  white-space: nowrap;
-  transition: opacity 0.4s var(--ease);
-}
-.dive__hint {
-  bottom: 32px;
-}
-.dive__note {
-  bottom: 28px;
-}
-.dive__pause {
-  position: absolute;
-  z-index: 2;
-  right: max(var(--pad), (100% - var(--max)) / 2);
-  bottom: 28px;
-  width: 48px;
-  height: 48px;
-  border: var(--line) solid var(--ink);
-  border-radius: 50%;
-  background: var(--paper) var(--clay-sheen);
-  box-shadow: var(--shadow-sm);
-  font-weight: 900;
-  cursor: pointer;
-  transition: opacity 0.4s var(--ease);
-}
-
 /* ---------- clothesline: the 3D cord + posts take over from the svg line ---------- */
 .cl__stage.has-rope3d .cl__rope-line,
 .cl__stage.has-rope3d .cl__rope-hi,
@@ -369,13 +316,4 @@
 }
 .cl__sock {
   z-index: 1;
-}
-@media (max-width: 760px) {
-  .dive__note,
-  .dive__hint {
-    left: var(--pad);
-    right: 84px;
-    translate: none;
-    white-space: normal;
-  }
 }
