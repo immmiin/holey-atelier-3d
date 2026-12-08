@@ -7,15 +7,17 @@ import Fit from './Fit.jsx';
 
 const URL = '/models/basket.glb';
 const TARGET = [0, 0.5, 0.75];
-const DIR = [0.3, 0.75, 1];
+const DIR = [0.35, 0.52, 1];
 // where tossed socks land: a loose arc on the floor in front of the basket
 const LAND = [
-  [-1.45, 1.1, 0.4],
-  [1.55, 0.9, -0.6],
-  [-0.7, 1.95, 1.3],
-  [1.6, 2.05, -1.0],
-  [0.05, 2.45, 2.4]
+  [-1.5, 1.15, 0.9],
+  [1.3, 0.75, -0.6],
+  [-0.55, 1.55, 1.3],
+  [0.7, 1.6, -1.0],
+  [-1.35, 1.5, 2.4]
 ];
+
+const FLAT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
 
 export default function BasketScene({ state, onToss }) {
   const { scene } = useGLTF(URL, false, true);
@@ -58,7 +60,7 @@ export default function BasketScene({ state, onToss }) {
       const e = x.k;
       const [lx, lz, ry] = LAND[i];
       const home = x.home.p;
-      const to = new THREE.Vector3(lx, 0.06, lz);
+      const to = new THREE.Vector3(lx, 0.09, lz);
       const from = x.out ? home : to;
       const dest = x.out ? to : home;
       if (!x.out && x.k >= 1) {
@@ -69,7 +71,8 @@ export default function BasketScene({ state, onToss }) {
       const p = from.clone().lerp(dest, e);
       p.y += Math.sin(e * Math.PI) * 1.4;
       x.o.position.copy(p);
-      const lie = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry).multiply(x.home.q);
+      // every landed sock lies flat on the floor (leg toward you), whatever angle it had in the heap
+      const lie = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry).multiply(FLAT);
       const spin = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (x.spin ?? 0) * Math.sin(e * Math.PI));
       const q = x.out ? x.home.q.clone().slerp(lie, e) : lie.clone().slerp(x.home.q, e);
       x.o.quaternion.copy(q.multiply(spin));
@@ -82,7 +85,7 @@ export default function BasketScene({ state, onToss }) {
 
   return (
     <>
-      <Fit target={TARGET} dir={DIR} fitW={4.6} fitH={3.0} />
+      <Fit target={TARGET} dir={DIR} fitW={4.4} fitH={2.6} />
       <group
         ref={root}
         onClick={(e) => {

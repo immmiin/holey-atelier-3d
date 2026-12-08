@@ -13,6 +13,9 @@ const SLOT_Y = 1.2;
 const SLOT_Z = 0.36;
 const TARGET = [0, 1.45, 0];
 const DIR = [0.3, 0.32, 1];
+// checkout: seen from above, like a printer on the counter; the real receipt feeds out of its front
+const DESK_TARGET = [0, 0.62, 0.05];
+const DESK_DIR = [0, 1.0, 1];
 
 function paperGeometry() {
   // origin at the bottom edge; the top third curls toward the viewer, like thermal paper does
@@ -29,7 +32,7 @@ function paperGeometry() {
   return g;
 }
 
-export default function PrinterScene({ state, onPress }) {
+export default function PrinterScene({ state, onPress, desk = false }) {
   const { scene } = useGLTF(URL, false, true);
   const tex = useLoader(THREE.TextureLoader, PAPER);
   const root = useRef();
@@ -69,7 +72,7 @@ export default function PrinterScene({ state, onPress }) {
     }
     if (root.current) {
       const time = performance.now() / 1000;
-      const buzz = s.printing ? 1 : 0;
+      const buzz = s.printing || s.feeding ? 1 : 0;
       root.current.position.x = (Math.random() - 0.5) * 0.012 * buzz;
       root.current.rotation.z = Math.sin(time * 40) * 0.004 * buzz;
       root.current.position.y = Math.sin(time * 1.8) * 0.012;
@@ -78,7 +81,7 @@ export default function PrinterScene({ state, onPress }) {
 
   return (
     <>
-      <Fit target={TARGET} dir={DIR} fitW={2.9} fitH={3.3} />
+      {desk ? <Fit target={DESK_TARGET} dir={DESK_DIR} fitW={2.45} fitH={1.75} /> : <Fit target={TARGET} dir={DIR} fitW={2.9} fitH={3.3} />}
       <group
         ref={root}
         onClick={(e) => {
@@ -89,7 +92,7 @@ export default function PrinterScene({ state, onPress }) {
         onPointerOut={() => (document.body.style.cursor = '')}
       >
         <primitive object={model} />
-        <mesh ref={paper} geometry={geo} material={mat} position={[0, SLOT_Y - 0.02, SLOT_Z]} castShadow />
+        {!desk && <mesh ref={paper} geometry={geo} material={mat} position={[0, SLOT_Y - 0.02, SLOT_Z]} castShadow />}
       </group>
     </>
   );

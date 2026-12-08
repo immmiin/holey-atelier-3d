@@ -45,7 +45,7 @@ function Printer() {
   }, [start]);
   return (
     <div className="rv__printer">
-      <ClayStage poster="/models/printer-poster.webp" camera={{ fov: 30, near: 0.1, far: 60 }} onVisible={first} shadow={{ y: 0, opacity: 0.4, scale: 6 }}>
+      <ClayStage camera={{ fov: 30, near: 0.1, far: 60 }} onVisible={first} shadow={{ y: 0, opacity: 0.4, scale: 6 }}>
         <PrinterScene
           state={state}
           onPress={() => {

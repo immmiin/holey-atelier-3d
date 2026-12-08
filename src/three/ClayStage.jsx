@@ -49,7 +49,7 @@ export default function ClayStage({ poster, alt = '', camera, className = '', ch
               <directionalLight {...LIGHTS.fill} />
               <directionalLight {...LIGHTS.rim} />
               {children}
-              {shadow && <ContactShadows position={[0, shadow.y + 0.001, 0]} opacity={shadow.opacity} scale={shadow.scale} blur={2.6} far={3} color={SHADE} />}
+              {shadow && <ContactShadows position={[0, shadow.y + 0.001, 0]} opacity={shadow.opacity} scale={shadow.scale} blur={2.6} far={3} color={shadow.color || SHADE} />}
             </Canvas>
           </Suspense>
         </Boundary>

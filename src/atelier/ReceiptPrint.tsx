@@ -1,4 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, useEffect, useRef, useState } from 'react';
+// @ts-ignore (jsx)
+import ClayStage from '../three/ClayStage.jsx';
+// @ts-ignore (jsx)
+const PrinterScene = lazy(() => import('../three/PrinterScene.jsx'));
 import { printerStep } from './sound';
 import { type Order, RECEIPT_W, clock, drawReceipt, money, orderLaborMs, orderTotal, receiptPNG, split } from './receiptDraw';
 
@@ -26,6 +30,7 @@ export default function ReceiptPrint({
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
   const printed = useRef(false);
+  const machine = useRef<{ feeding?: boolean }>({});
   const done = h > 0 && fed >= h;
 
   useEffect(() => {
@@ -59,13 +64,20 @@ export default function ReceiptPrint({
       return undefined;
     }
     let f = 0;
+    machine.current.feeding = true;
     const id = setInterval(() => {
       f = Math.min(h, f + 15 + Math.random() * 10);
       setFed(f);
       printerStep();
-      if (f >= h) clearInterval(id);
+      if (f >= h) {
+        clearInterval(id);
+        machine.current.feeding = false;
+      }
     }, 55);
-    return () => clearInterval(id);
+    return () => {
+      clearInterval(id);
+      machine.current.feeding = false;
+    };
   }, [h]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async () => {
@@ -98,8 +110,11 @@ export default function ReceiptPrint({
 
   return (
     <div className="rprint">
-      <div className="rprint__printer" aria-hidden="true">
-        <span className="rprint__slot" />
+      {/* the same clay printer as on the home page, seen from above; the receipt feeds out of its front */}
+      <div className="rprint__machine" aria-hidden="true">
+        <ClayStage camera={{ fov: 30, near: 0.1, far: 60 }} shadow={{ y: 0, opacity: 0.4, scale: 6 }}>
+          <PrinterScene state={machine} desk />
+        </ClayStage>
       </div>
       <div className="rprint__feed" style={{ height: h ? fed : 0 }}>
         <div className="rprint__shadow">

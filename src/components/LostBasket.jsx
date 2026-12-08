@@ -15,7 +15,7 @@ export default function LostBasket() {
   };
   return (
     <div className="lostbin">
-      <ClayStage poster="/models/basket-poster.webp" camera={{ fov: 30, near: 0.1, far: 60 }} shadow={{ y: 0, opacity: 0.45, scale: 9 }} className="lostbin__stage">
+      <ClayStage camera={{ fov: 30, near: 0.1, far: 60 }} shadow={{ y: 0, opacity: 0.75, scale: 7, color: '#0b2416' }} className="lostbin__stage">
         <BasketScene state={state} onToss={(n) => setOut(n)} />
       </ClayStage>
       <button type="button" className="lostbin__btn" onClick={toss}>

@@ -264,19 +264,31 @@
   }
 }
 
-/* ---------- footer: the lost-and-found basket ---------- */
+/* ---------- footer: the lost-and-found basket, on the same floor as the link tags ---------- */
+.foot__inner {
+  gap: clamp(28px, 3.5vw, 52px);
+}
+.foot {
+  padding-block: clamp(36px, 4.5vw, 64px) 28px;
+}
+.foot__tags {
+  align-items: center;
+}
 .lostbin {
   margin-left: auto;
-  width: clamp(280px, 34vw, 500px);
+  width: clamp(300px, 34vw, 480px);
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 6px;
   align-self: center;
 }
 .lostbin__stage {
-  height: clamp(260px, 28vw, 400px);
+  height: clamp(220px, 22vw, 300px);
 }
 .lostbin__btn {
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
   min-height: 44px;
   padding: 0.55rem 1.2rem;
   border: var(--line) solid var(--ink);
@@ -316,4 +328,55 @@
 }
 .cl__sock {
   z-index: 1;
+}
+
+/* ---------- no rule lines as decoration: spacing does the separating ---------- */
+html body .teaser::before,
+html body .seam {
+  display: none;
+}
+html body .teaser,
+html body .shopgrid {
+  border-top: 0;
+}
+html body .report__kicker {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+html body .foot__bottom {
+  border-top: 0;
+  padding-top: 8px;
+}
+html body .care__row,
+html body .pdp2__label dl div,
+html body .mpdp__care dl div,
+html body .cko__row,
+html body .tag-rows {
+  border-top: 0;
+  border-bottom: 0;
+}
+html body .atl__floor,
+html body .pullcard__floor {
+  border-top: 0;
+}
+/* the inner dashed "stitch" outlines read as decoration lines too: buttons, the Atelier pill, labels, tape */
+html body .btn--care::after,
+html body .btn--thread::after,
+html body .nav__atelier::after,
+html body .nav__link--atelier::after,
+html body .stitched::after {
+  display: none;
+}
+html body .mpdp__care-body {
+  border: 0;
+}
+html body .tape {
+  border-left: 0;
+  border-right: 0;
+}
+
+/* every page title speaks the same way: Holey green with the pink offset */
+html body .arc__title {
+  color: var(--green);
+  text-shadow: 4px 4px 0 var(--pink);
 }
