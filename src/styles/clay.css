@@ -380,3 +380,12 @@ html body .arc__title {
   color: var(--green);
   text-shadow: 4px 4px 0 var(--pink);
 }
+
+/* 3D props fade in once built instead of popping */
+.clay-stage canvas {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.clay-stage.is-ready canvas {
+  opacity: 1;
+}

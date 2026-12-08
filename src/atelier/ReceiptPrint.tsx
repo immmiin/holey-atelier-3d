@@ -30,8 +30,19 @@ export default function ReceiptPrint({
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
   const printed = useRef(false);
-  const machine = useRef<{ feeding?: boolean }>({});
+  const machine = useRef<{ feeding?: boolean; fed?: boolean; paperPx?: number }>({});
   const done = h > 0 && fed >= h;
+  machine.current.fed = fed > 0;
+  // the 3D ribbon over the printer is sized to the receipt's real on-screen width
+  useEffect(() => {
+    const cv = cvRef.current;
+    if (!cv) return undefined;
+    const set = () => (machine.current.paperPx = cv.getBoundingClientRect().width || RECEIPT_W);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(cv);
+    return () => ro.disconnect();
+  }, [h]);
 
   useEffect(() => {
     let alive = true;
@@ -112,7 +123,7 @@ export default function ReceiptPrint({
     <div className="rprint">
       {/* the same clay printer as on the home page, seen from above; the receipt feeds out of its front */}
       <div className="rprint__machine" aria-hidden="true">
-        <ClayStage camera={{ fov: 30, near: 0.1, far: 60 }} shadow={{ y: 0, opacity: 0.4, scale: 6 }}>
+        <ClayStage ortho camera={{ near: 0.1, far: 60, zoom: 200, position: [0, 8, 12] }} shadow={false} eager>
           <PrinterScene state={machine} desk />
         </ClayStage>
       </div>

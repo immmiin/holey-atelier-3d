@@ -353,9 +353,20 @@
   position: relative;
   z-index: 2;
   width: min(100%, 440px);
-  height: 270px;
+  aspect-ratio: 7 / 6;
+  height: auto;
   pointer-events: none;
 }
 .rprint__machine + .rprint__feed {
-  margin-top: -44px;
+  margin-top: 0;
+}
+/* the paper carries the same ink edge as the ribbon coming out of the printer */
+.rprint__machine + .rprint__feed .rprint__shadow {
+  filter: drop-shadow(1.5px 0 0 var(--ink)) drop-shadow(-1.5px 0 0 var(--ink)) drop-shadow(0 1.5px 0 var(--ink)) drop-shadow(0 10px 12px rgba(26, 15, 31, 0.16));
+}
+@media (max-width: 600px) {
+  /* narrow screens: a slightly smaller receipt, so the printer stays wider than its paper */
+  .rprint__machine + .rprint__feed .rprint__shadow {
+    zoom: 0.82;
+  }
 }

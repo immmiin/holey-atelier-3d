@@ -5,7 +5,10 @@ import { reducedMotion, scrollTo } from '../lib/scroll.js';
 import { clunk, dialClick, setRumble, unlockSound } from '../atelier/sound';
 import './hero3d.css';
 
-const WasherScene = lazy(() => import('./WasherScene.jsx'));
+// start fetching the 3D chunk the moment this module runs, not when React gets to it
+const loadScene = () => import('./WasherScene.jsx');
+const early = typeof window !== 'undefined' ? loadScene() : null;
+const WasherScene = lazy(() => early || loadScene());
 const TWO_PI = Math.PI * 2;
 const SPINS = 2;
 
@@ -37,6 +40,7 @@ export default function Hero3D() {
   const [open, setOpen] = useState(false);
   const [gl] = useState(webglOk);
   const reduce = reducedMotion();
+  const markReady = useCallback(() => setReady(true), []);
 
   // the drum's centre on screen, so a drag can be read as turning a wheel
   const centre = useCallback(() => {
@@ -145,11 +149,12 @@ export default function Hero3D() {
           }
         }}
       >
-        <img className="h3d__poster" src="/models/washer-poster.png" alt="" aria-hidden="true" />
+        {/* the flat render is only a fallback for no-WebGL / a failed load; otherwise the 3D machine pops in */}
+        {!gl && <img className="h3d__poster" src="/models/washer-poster.png" alt="" aria-hidden="true" />}
         {gl && (
-          <Boundary fallback={null}>
+          <Boundary fallback={<img className="h3d__poster" src="/models/washer-poster.png" alt="" aria-hidden="true" />}>
             <Suspense fallback={null}>
-              <WasherScene state={state} reduce={reduce} onReady={() => setReady(true)} />
+              <WasherScene state={state} reduce={reduce} onReady={markReady} />
             </Suspense>
           </Boundary>
         )}

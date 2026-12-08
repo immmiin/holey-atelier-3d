@@ -18,7 +18,7 @@ function outlineMaterial(width) {
   return m;
 }
 
-function Washer({ state, reduce }) {
+function Washer({ state, reduce, onReady }) {
   const { scene } = useGLTF(URL, false, true);
   const root = useRef();
   const parts = useMemo(() => {
@@ -59,6 +59,12 @@ function Washer({ state, reduce }) {
       dial: get('Dial')
     };
   }, [scene]);
+
+  // tell the page only once the machine itself is built (not just the empty canvas)
+  useEffect(() => {
+    const id = requestAnimationFrame(() => onReady?.());
+    return () => cancelAnimationFrame(id);
+  }, [onReady]);
 
   // bubbles
   const bubbles = useMemo(
@@ -190,7 +196,6 @@ export default function WasherScene({ state, reduce, onReady }) {
       dpr={[1, 2]}
       camera={{ fov: 26, near: 0.1, far: 60 }}
       gl={{ antialias: true, alpha: true }}
-      onCreated={() => onReady?.()}
       style={{ touchAction: 'none' }}
     >
       <Rig state={state} />
@@ -199,7 +204,7 @@ export default function WasherScene({ state, reduce, onReady }) {
       <directionalLight position={[-3.5, 6, 5]} intensity={1.25} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0005} />
       <directionalLight position={[4, 2.5, 3]} intensity={0.5} />
       <directionalLight position={[0, 4, -4]} intensity={0.6} />
-      <Washer state={state} reduce={reduce} />
+      <Washer state={state} reduce={reduce} onReady={onReady} />
       <ContactShadows position={[0, 0.001, 0]} opacity={0.35} scale={8} blur={2.6} far={3} color="#5a3d48" />
     </Canvas>
   );

@@ -133,3 +133,14 @@
   .h3d__head { font-size: 1.3rem; margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .h3d__spin { animation: none; } .h3d__result { animation: none; } }
+
+/* the machine arrives once it's built: no flat stand-in first */
+.h3d__stage canvas {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.h3d__stage.is-ready canvas {
+  opacity: 1;
+  transform: none;
+}
